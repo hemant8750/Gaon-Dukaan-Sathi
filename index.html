@@ -4,793 +4,717 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>गाँव दुकान साथी</title>
-
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;padding:15px;
-  font-family:Arial,sans-serif;
-  background:#f1f5f9;color:#172033
-}
-header{
-  background:#14532d;color:white;
-  padding:22px;text-align:center;
-  border-radius:14px;margin-bottom:18px
-}
-.logo{
-  width:100px;height:100px;
-  margin:0 auto 12px;
-  border:3px solid #bfdbfe;
-  border-radius:50%;
-  background:linear-gradient(145deg,#1e40af,#2563eb);
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  box-shadow:0 4px 12px #0004;
-}
-.logo strong{
-  font-size:25px;
-  letter-spacing:1px;
-  color:white;
-}
-.logo span{
-  font-size:15px;
-  color:#dbeafe;
-  margin-top:5px;
-  font-weight:bold;
-}
-h1{margin:0;font-size:25px}
-h2{font-size:20px}
-h3{font-size:17px}
-button{
-  border:0;border-radius:8px;
-  padding:11px 14px;margin:4px;
-  background:#166534;color:white;
-  cursor:pointer;font-size:14px
-}
-button:hover{opacity:.88}
-input,select{
-  width:100%;padding:12px;
-  margin:6px 0 12px;
-  border:1px solid #cbd5e1;
-  border-radius:8px;font-size:15px
-}
-label{font-weight:bold}
-.main-btn{
-  width:100%;padding:16px;
-  font-size:18px;font-weight:bold;
-  background:#166534;margin:8px 0
-}
-.section{
-  background:white;padding:15px;
-  border-radius:12px;margin:12px 0;
-  box-shadow:0 2px 7px #00000012
-}
-.hidden{display:none}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:10px
-}
-.summary-card{
-  border:1px solid #d1d5db;
-  border-radius:10px;
-  padding:10px;background:#f8fafc
-}
-.summary-card summary{
-  cursor:pointer;font-weight:bold;
-  padding:5px;color:#14532d
-}
-.summary-card p{margin:8px 2px}
-.item-row{
-  padding:10px;margin:7px 0;
-  background:#f1f5f9;border-radius:8px;
-  overflow-wrap:anywhere
-}
-.small{font-size:13px;color:#64748b}
-.due{color:#dc2626;font-weight:bold}
-.advance{color:#15803d;font-weight:bold}
-.clear{color:#2563eb;font-weight:bold}
-.danger{background:#b91c1c}
-.blue{background:#1d4ed8}
-.orange{background:#c2410c}
-table{width:100%;border-collapse:collapse;margin-top:10px}
-td,th{padding:9px;border:1px solid #ddd;text-align:left;font-size:13px}
-th{background:#e2e8f0}
-.table-wrap{overflow-x:auto}
-hr{border:0;border-top:1px solid #ddd;margin:15px 0}
-.footer-note{
-  text-align:center;color:#64748b;
-  font-size:12px;padding:15px
-}
+body{margin:0;padding:14px;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#14532d;color:white;padding:20px;text-align:center;border-radius:14px;margin-bottom:16px}
+.logo{width:90px;height:90px;margin:auto auto 10px;border:3px solid #bfdbfe;border-radius:50%;background:linear-gradient(145deg,#1e40af,#2563eb);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.logo strong{font-size:24px}.logo span{font-size:13px;color:#dbeafe;margin-top:4px;font-weight:bold}
+h1{margin:0;font-size:24px}h2{font-size:20px}h3{font-size:17px}
+button{border:0;border-radius:8px;padding:11px 13px;margin:4px;background:#166534;color:white;cursor:pointer;font-size:14px}
+input,select{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:white}
+label{font-weight:bold;display:block}
+.main-btn{width:100%;padding:15px;font-size:17px;font-weight:bold;margin:8px 0}
+.section{background:white;padding:14px;border-radius:12px;margin:12px 0;box-shadow:0 2px 7px #00000012}
+.hidden{display:none}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}
+.summary-card{border:1px solid #d1d5db;border-radius:10px;padding:9px;background:#f8fafc}
+.summary-card summary{cursor:pointer;font-weight:bold;padding:5px;color:#14532d}
+.summary-card p{margin:8px 2px}.item-row{padding:10px;margin:7px 0;background:#f1f5f9;border-radius:8px;overflow-wrap:anywhere}
+.small{font-size:12px;color:#64748b}.due{color:#dc2626;font-weight:bold}
+.danger{background:#b91c1c}.blue{background:#1d4ed8}.orange{background:#c2410c}
+table{width:100%;border-collapse:collapse;margin-top:10px;min-width:500px}
+td,th{padding:8px;border:1px solid #ddd;text-align:left;font-size:13px}th{background:#e2e8f0}
+.table-wrap{overflow-x:auto}.bill-row{border:1px solid #cbd5e1;padding:10px;border-radius:9px;margin:10px 0;background:#f8fafc}
+.bill-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:7px}
+.bill-grid input,.bill-grid select{margin:4px 0}
+.total-box{background:#ecfdf5;border:1px solid #86efac;padding:12px;border-radius:9px;font-weight:bold}
+.footer-note{text-align:center;color:#64748b;font-size:12px;padding:15px}
+@media(max-width:520px){.bill-grid{grid-template-columns:1fr 1fr}.bill-grid .wide{grid-column:1/-1}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">
-    <strong>H G</strong>
-    <span>हेमंत गौतम</span>
-  </div>
-  <h1>🌾 गाँव दुकान साथी</h1>
-  <p>आपकी दुकान का पूरा हिसाब-किताब</p>
+ <div class="logo"><strong>H G</strong><span>हेमंत गौतम</span></div>
+ <h1>🌾 गाँव दुकान साथी</h1>
+ <p>आपकी दुकान का पूरा हिसाब-किताब</p>
 </header>
 
-<button class="main-btn" onclick="toggleSection('accountSection',this)">
-  📒 दुकान का कुल हिसाब ▼
-</button>
-
+<button class="main-btn" onclick="toggleSection('accountSection',this)">📒 दुकान का कुल हिसाब ▼</button>
 <div id="accountSection" class="hidden">
 
-  <div class="section">
-    <h2>📊 दुकान का कुल हिसाब</h2>
-    <div class="grid">
-
-      <details class="summary-card">
-        <summary>कुल ग्राहक</summary>
-        <p id="totalCustomers">0</p>
-        <div id="allCustomerNames"></div>
-      </details>
-
-      <details class="summary-card">
-        <summary>उधार वाले ग्राहक</summary>
-        <p id="dueCustomers">0</p>
-        <div id="dueNames"></div>
-      </details>
-
-      <details class="summary-card">
-        <summary>कुल उधार बाकी</summary>
-        <p id="totalDue">₹0</p>
-        <div id="dueAmountNames"></div>
-      </details>
-
-      <details class="summary-card">
-        <summary>एडवांस वाले ग्राहक</summary>
-        <p id="advanceCustomers">0</p>
-        <div id="advanceNames"></div>
-      </details>
-
-      <details class="summary-card">
-        <summary>कुल एडवांस रकम</summary>
-        <p id="totalAdvance">₹0</p>
-        <div id="advanceAmountNames"></div>
-      </details>
-
-      <details class="summary-card">
-        <summary>हिसाब बराबर वाले ग्राहक</summary>
-        <p id="clearCustomers">0</p>
-        <div id="clearNames"></div>
-      </details>
-
-    </div>
+ <div class="section">
+  <h2>📊 दुकान का कुल हिसाब</h2>
+  <div class="grid">
+   <details class="summary-card"><summary>कुल ग्राहक</summary><p id="totalCustomers">0</p><div id="allCustomerNames"></div></details>
+   <details class="summary-card"><summary>उधार वाले ग्राहक</summary><p id="dueCustomers">0</p><div id="dueNames"></div></details>
+   <details class="summary-card"><summary>कुल उधार बाकी</summary><p id="totalDue">₹0</p><div id="dueAmountNames"></div></details>
+   <details class="summary-card"><summary>एडवांस वाले ग्राहक</summary><p id="advanceCustomers">0</p><div id="advanceNames"></div></details>
+   <details class="summary-card"><summary>कुल एडवांस रकम</summary><p id="totalAdvance">₹0</p><div id="advanceAmountNames"></div></details>
+   <details class="summary-card"><summary>हिसाब बराबर वाले ग्राहक</summary><p id="clearCustomers">0</p><div id="clearNames"></div></details>
   </div>
+ </div>
 
-  <div class="section">
-    <h2>➕ नई एंट्री सेव करें</h2>
+ <div class="section">
+  <h2>➕ पुरानी तरह नई एंट्री</h2>
+  <label>ग्राहक का नाम</label>
+  <input id="customerName" list="customerOptions" placeholder="ग्राहक का नाम लिखें">
+  <datalist id="customerOptions"></datalist>
 
-    <label>ग्राहक का नाम</label>
-    <input id="customerName" placeholder="ग्राहक का नाम लिखें">
+  <h3>🛒 सामान की जानकारी</h3>
+  <p class="small">एक एंट्री में जितने चाहें उतने सामान जोड़ सकते हैं।</p>
+  <div id="entryRows"></div>
+  <button class="blue" onclick="addEntryRow()">＋ एक और सामान जोड़ें</button>
 
-    <label>रकम (₹)</label>
-    <input id="amount" type="number" min="1" placeholder="रकम लिखें">
-
-    <label>लेन-देन का प्रकार</label>
-    <select id="entryType">
-      <option value="udhar">ग्राहक ने उधार लिया</option>
-      <option value="jama">ग्राहक ने पैसे जमा किए</option>
-    </select>
-
-    <button onclick="saveEntry()">💾 एंट्री सेव करें</button>
+  <div class="total-box">
+   <p>कुल बिल: <span id="entryTotal">₹0</span></p>
+   <label>अभी ग्राहक ने कितने रुपये जमा किए?</label>
+   <input id="entryPaid" type="number" min="0" step="any" value="0" oninput="calculateEntry()">
+   <p>बाकी उधार: <span id="entryDue">₹0</span></p>
   </div>
+  <button onclick="saveBill()">💾 बिल और एंट्री सेव करें</button>
 
-  <div class="section">
-    <h2>👥 ग्राहकों का हिसाब देखें</h2>
+  <hr>
+  <h3>💰 पुराना जमा / भुगतान दर्ज करें</h3>
+  <label>ग्राहक का नाम</label>
+  <input id="paymentName" list="customerOptions" placeholder="ग्राहक का नाम">
+  <label>जमा रकम (₹)</label>
+  <input id="paymentAmount" type="number" min="0.01" step="any" placeholder="जितने रुपये जमा किए">
+  <button class="blue" onclick="savePayment()">जमा एंट्री सेव करें</button>
+ </div>
 
-    <button class="main-btn" onclick="showPanel('duePanel')">
-      जिन पर हमारा उधार है
-    </button>
+ <div class="section">
+  <h2>👥 ग्राहकों का हिसाब देखें</h2>
+  <button class="main-btn" onclick="showPanel('duePanel')">जिन पर हमारा उधार है</button>
+  <button class="main-btn" onclick="showPanel('advancePanel')">जिनका एडवांस हमारे पास है</button>
+  <button class="main-btn" onclick="showPanel('clearPanel')">जिनका हिसाब बराबर है</button>
+  <button class="main-btn blue" onclick="showPanel('historyPanel')">लेन-देन की पूरी हिस्ट्री</button>
+  <button class="main-btn orange" onclick="showPanel('backupPanel')">हिस्ट्री बैकअप और रिकवरी</button>
+ </div>
 
-    <button class="main-btn" onclick="showPanel('advancePanel')">
-      जिनका एडवांस हमारे पास है
-    </button>
+ <div id="duePanel" class="section hidden"><h3>🔴 उधार वाले ग्राहक</h3><div id="duePanelList"></div></div>
+ <div id="advancePanel" class="section hidden"><h3>🟢 एडवांस वाले ग्राहक</h3><div id="advancePanelList"></div></div>
+ <div id="clearPanel" class="section hidden"><h3>🔵 हिसाब बराबर वाले ग्राहक</h3><div id="clearPanelList"></div></div>
 
-    <button class="main-btn" onclick="showPanel('clearPanel')">
-      जिनका हिसाब बराबर है
-    </button>
+ <div id="historyPanel" class="section hidden">
+  <h3>📜 ग्राहक लेन-देन और बिल हिस्ट्री</h3>
+  <input id="historySearch" placeholder="ग्राहक का नाम खोजें" oninput="renderHistory()">
+  <div id="historyList"></div>
+  <button class="danger" onclick="deleteAllHistory()">पूरी ग्राहक हिस्ट्री डिलीट करें</button>
+ </div>
 
-    <button class="main-btn blue" onclick="showPanel('historyPanel')">
-      लेन-देन की पूरी हिस्ट्री
-    </button>
-
-    <button class="main-btn orange" onclick="showPanel('backupPanel')">
-      हिस्ट्री बैकअप और रिकवरी
-    </button>
-  </div>
-
-  <div id="duePanel" class="section hidden">
-    <h3>🔴 उधार वाले ग्राहक</h3>
-    <div id="duePanelList"></div>
-  </div>
-
-  <div id="advancePanel" class="section hidden">
-    <h3>🟢 एडवांस वाले ग्राहक</h3>
-    <div id="advancePanelList"></div>
-  </div>
-
-  <div id="clearPanel" class="section hidden">
-    <h3>🔵 हिसाब बराबर वाले ग्राहक</h3>
-    <div id="clearPanelList"></div>
-  </div>
-
-  <div id="historyPanel" class="section hidden">
-    <h3>📜 लेन-देन की पूरी हिस्ट्री</h3>
-    <input id="historySearch" placeholder="नाम से हिस्ट्री खोजें" oninput="renderHistory()">
-    <div id="historyList"></div>
-    <button class="danger" onclick="deleteAllHistory()">पूरी हिस्ट्री डिलीट करें</button>
-  </div>
-
-  <div id="backupPanel" class="section hidden">
-    <h3>💾 हिस्ट्री बैकअप और रिकवरी</h3>
-    <p>अपनी ग्राहक हिस्ट्री की कॉपी अपने मोबाइल या कंप्यूटर में सुरक्षित रखें।</p>
-    <button onclick="downloadBackup()">बैकअप डाउनलोड करें</button>
-    <hr>
-    <label>बैकअप फाइल से हिस्ट्री वापस लाएँ</label>
-    <input type="file" id="backupFile" accept=".json">
-    <button onclick="restoreBackup()">बैकअप रिकवर करें</button>
-    <hr>
-    <h3>पुराने सुरक्षित बैकअप</h3>
-    <div id="backupList"></div>
-  </div>
-
+ <div id="backupPanel" class="section hidden">
+  <h3>💾 पूरा ऐप बैकअप और रिकवरी</h3>
+  <p>इस बैकअप में ग्राहक हिस्ट्री, बिल, आइटम और स्टॉक शामिल होंगे।</p>
+  <button onclick="downloadBackup()">पूरा बैकअप डाउनलोड करें</button>
+  <hr>
+  <label>बैकअप फाइल चुनें</label>
+  <input type="file" id="backupFile" accept=".json">
+  <button onclick="restoreBackup()">बैकअप रिकवर करें</button>
+  <hr>
+  <h3>पुराने सुरक्षित ग्राहक बैकअप</h3>
+  <div id="backupList"></div>
+ </div>
 </div>
 
-<button class="main-btn blue" onclick="toggleSection('stockSection',this)">
-  📦 दुकान के आइटम और स्टॉक ▼
-</button>
+<button class="main-btn blue" onclick="toggleSection('itemReportSection',this)">📈 सामान की बिक्री रिपोर्ट ▼</button>
+<div id="itemReportSection" class="hidden">
+ <div class="section"><h2>📊 आइटम के हिसाब से रिपोर्ट</h2><div id="itemReport"></div></div>
+</div>
 
+<button class="main-btn blue" onclick="toggleSection('stockSection',this)">📦 दुकान के आइटम और स्टॉक ▼</button>
 <div id="stockSection" class="hidden">
+ <div class="section">
+  <h2>➕ नया आइटम जोड़ें</h2>
+  <label>आइटम का नाम</label><input id="itemName" placeholder="जैसे: चीनी, तेल, साबुन">
+  <label>क्वालिटी / कंपनी / ब्रांड</label><input id="itemBrand" placeholder="कंपनी या क्वालिटी">
+  <label>खरीद रेट (₹)</label><input id="buyRate" type="number" min="0" step="any">
+  <label>बेचने का रेट (₹)</label><input id="sellRate" type="number" min="0" step="any">
+  <label>शुरुआती मात्रा</label><input id="itemQty" type="number" min="0" step="any">
+  <label>यूनिट</label>
+  <select id="itemUnit">
+   <option>पीस</option><option>किलो</option><option>ग्राम</option><option>लीटर</option><option>मिलीलीटर</option><option>पैकेट</option><option>बोरी</option><option>डिब्बा</option><option>जोड़ी</option><option>दर्जन</option><option>मीटर</option><option>बॉक्स</option><option>बैग</option><option>अन्य</option>
+  </select>
+  <button onclick="addItem()">आइटम सेव करें</button>
+ </div>
 
-  <div class="section">
-    <h2>➕ नया आइटम जोड़ें</h2>
+ <div class="section">
+  <h2>📥 नया माल खरीदें / स्टॉक बढ़ाएँ</h2>
+  <label>आइटम चुनें</label><select id="purchaseItem"></select>
+  <label>खरीदी गई मात्रा</label><input id="purchaseQty" type="number" min="0.001" step="any">
+  <label>प्रति यूनिट खरीद रेट (₹)</label><input id="purchaseRate" type="number" min="0" step="any">
+  <button onclick="addPurchase()">खरीद सेव करें</button>
+ </div>
 
-    <label>आइटम का नाम</label>
-    <input id="itemName" placeholder="जैसे: चीनी, तेल, साबुन">
+ <div class="section">
+  <h2>🛒 सामान बेचें / स्टॉक घटाएँ</h2>
+  <label>आइटम चुनें</label><select id="saleItem"></select>
+  <label>बेची गई मात्रा</label><input id="saleQty" type="number" min="0.001" step="any">
+  <label>प्रति यूनिट बिक्री रेट (₹)</label><input id="saleRate" type="number" min="0" step="any">
+  <button onclick="sellItem()">बिक्री सेव करें</button>
+ </div>
 
-    <label>क्वालिटी / कंपनी / ब्रांड</label>
-    <input id="itemBrand" placeholder="कंपनी या क्वालिटी">
-
-    <label>खरीद रेट (₹)</label>
-    <input id="buyRate" type="number" min="0" placeholder="खरीद रेट">
-
-    <label>बेचने का रेट (₹)</label>
-    <input id="sellRate" type="number" min="0" placeholder="बेचने का रेट">
-
-    <label>शुरुआती मात्रा</label>
-    <input id="itemQty" type="number" min="0" placeholder="कितना स्टॉक है">
-
-    <label>यूनिट</label>
-    <select id="itemUnit">
-      <option>किलो</option>
-      <option>ग्राम</option>
-      <option>लीटर</option>
-      <option>मिलीलीटर</option>
-      <option>पीस</option>
-      <option>पैकेट</option>
-      <option>बोरी</option>
-      <option>डिब्बा</option>
-      <option>अन्य</option>
-    </select>
-
-    <button onclick="addItem()">आइटम सेव करें</button>
-  </div>
-
-  <div class="section">
-    <h2>📥 नया माल खरीदें / स्टॉक बढ़ाएँ</h2>
-
-    <label>आइटम चुनें</label>
-    <select id="purchaseItem"></select>
-
-    <label>खरीदी गई मात्रा</label>
-    <input id="purchaseQty" type="number" min="0.001" step="any">
-
-    <label>प्रति यूनिट खरीद रेट (₹)</label>
-    <input id="purchaseRate" type="number" min="0" step="any">
-
-    <button onclick="addPurchase()">खरीद सेव करें</button>
-  </div>
-
-  <div class="section">
-    <h2>🛒 सामान बेचें / स्टॉक घटाएँ</h2>
-
-    <label>आइटम चुनें</label>
-    <select id="saleItem"></select>
-
-    <label>बेची गई मात्रा</label>
-    <input id="saleQty" type="number" min="0.001" step="any">
-
-    <label>प्रति यूनिट बिक्री रेट (₹)</label>
-    <input id="saleRate" type="number" min="0" step="any">
-
-    <button onclick="sellItem()">बिक्री सेव करें</button>
-  </div>
-
-  <div class="section">
-    <h2>📦 वर्तमान स्टॉक</h2>
-    <input id="stockSearch" placeholder="आइटम खोजें" oninput="renderStock()">
-    <div id="stockList"></div>
-  </div>
-
-  <div class="section">
-    <h2>📚 खरीद और बिक्री की हिस्ट्री</h2>
-    <div id="stockHistory"></div>
-  </div>
-
+ <div class="section">
+  <h2>📦 वर्तमान स्टॉक</h2>
+  <input id="stockSearch" placeholder="आइटम खोजें" oninput="renderStock()">
+  <div id="stockList"></div>
+ </div>
+ <div class="section"><h2>📚 खरीद और बिक्री की हिस्ट्री</h2><div id="stockHistory"></div></div>
 </div>
 
-<div class="footer-note">
-  गाँव दुकान साथी | आपका अपना दुकान हिसाब ऐप
-</div>
+<div class="footer-note">गाँव दुकान साथी | आपका अपना दुकान हिसाब ऐप</div>
 
 <script>
-const DATA_KEY = "gaonDukaanEntries";
-const BACKUP_KEY = "gaonDukaanBackup";
+const DATA_KEY="gaonDukaanEntries";
+const BACKUP_KEY="gaonDukaanBackup";
+const ITEMS_KEY="gaonDukaanItems";
+const PURCHASES_KEY="gaonDukaanPurchases";
+const SALES_KEY="gaonDukaanSales";
+const BILLS_KEY="gaonDukaanBills";
 
-let entries = loadArray(DATA_KEY);
-let backups = loadArray(BACKUP_KEY);
-
-let items = loadArray("gaonDukaanItems");
-let purchases = loadArray("gaonDukaanPurchases");
-let sales = loadArray("gaonDukaanSales");
-
-function loadArray(key){
-  try{
-    const data = JSON.parse(localStorage.getItem(key) || "[]");
-    return Array.isArray(data) ? data : [];
-  }catch(e){return [];}
+function loadArray(k){
+ try{
+  let x=JSON.parse(localStorage.getItem(k)||"[]");
+  return Array.isArray(x)?x:[];
+ }catch(e){return []}
 }
 
-function saveData(){
-  try{
-    localStorage.setItem(DATA_KEY,JSON.stringify(entries));
-    localStorage.setItem(BACKUP_KEY,JSON.stringify(backups));
-    return true;
-  }catch(e){
-    alert("डेटा सेव नहीं हो पाया। जगह खाली करें या बैकअप लें।");
-    return false;
-  }
-}
+let entries=loadArray(DATA_KEY);
+let backups=loadArray(BACKUP_KEY);
+let items=loadArray(ITEMS_KEY);
+let purchases=loadArray(PURCHASES_KEY);
+let sales=loadArray(SALES_KEY);
+let bills=loadArray(BILLS_KEY);
 
-function saveStock(){
-  try{
-    localStorage.setItem("gaonDukaanItems",JSON.stringify(items));
-    localStorage.setItem("gaonDukaanPurchases",JSON.stringify(purchases));
-    localStorage.setItem("gaonDukaanSales",JSON.stringify(sales));
-    return true;
-  }catch(e){
-    alert("स्टॉक डेटा सेव नहीं हो पाया।");
-    return false;
-  }
+function uid(){return Date.now()+"_"+Math.random().toString(16).slice(2)}
+function now(){return new Date().toLocaleString("hi-IN")}
+function money(n){return "₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2})}
+
+function persistAll(){
+ try{
+  localStorage.setItem(DATA_KEY,JSON.stringify(entries));
+  localStorage.setItem(BACKUP_KEY,JSON.stringify(backups));
+  localStorage.setItem(ITEMS_KEY,JSON.stringify(items));
+  localStorage.setItem(PURCHASES_KEY,JSON.stringify(purchases));
+  localStorage.setItem(SALES_KEY,JSON.stringify(sales));
+  localStorage.setItem(BILLS_KEY,JSON.stringify(bills));
+  return true;
+ }catch(e){
+  alert("डेटा सेव नहीं हो पाया। जगह खाली करें और बैकअप लें।");
+  return false;
+ }
 }
 
 function toggleSection(id,btn){
-  const el=document.getElementById(id);
-  el.classList.toggle("hidden");
-  if(btn){
-    btn.innerText = el.classList.contains("hidden")
-      ? (id==="accountSection"?"📒 दुकान का कुल हिसाब ▼":"📦 दुकान के आइटम और स्टॉक ▼")
-      : (id==="accountSection"?"📒 दुकान का कुल हिसाब ▲":"📦 दुकान के आइटम और स्टॉक ▲");
-  }
+ let el=document.getElementById(id);
+ el.classList.toggle("hidden");
+ if(btn)btn.innerText=btn.innerText.replace(/[▼▲]/g,"").trim()+(el.classList.contains("hidden")?" ▼":" ▲");
 }
 
 function showPanel(id){
-  ["duePanel","advancePanel","clearPanel","historyPanel","backupPanel"].forEach(p=>{
-    document.getElementById(p).classList.add("hidden");
-  });
-  document.getElementById(id).classList.remove("hidden");
-  refreshAll();
+ ["duePanel","advancePanel","clearPanel","historyPanel","backupPanel"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ refreshAll();
 }
 
 function getBalances(){
-  const map={};
-  entries.forEach(e=>{
-    const name=(e.name||"").trim();
-    if(!name)return;
-    if(!map[name])map[name]=0;
-    map[name] += e.type==="udhar" ? Number(e.amount) : -Number(e.amount);
-  });
-  return map;
+ let m={};
+ entries.forEach(e=>{
+  let n=(e.name||"").trim();
+  if(!n)return;
+  m[n]=(m[n]||0)+(e.type==="udhar"?Number(e.amount):-Number(e.amount));
+ });
+ return m;
 }
 
-function money(n){
-  return "₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+function addEntryRow(){
+ let wrap=document.createElement("div");
+ wrap.className="bill-row";
+ wrap.innerHTML=`
+  <div class="bill-grid">
+   <div class="wide"><label>सामान का नाम</label><input class="br-name" list="stockOptions" placeholder="सामान का नाम"></div>
+   <div><label>मात्रा</label><input class="br-qty" type="number" min="0.001" step="any" value="1"></div>
+   <div><label>यूनिट</label><select class="br-unit">
+    <option>पीस</option><option>पैकेट</option><option>किलो</option><option>ग्राम</option><option>लीटर</option><option>मिलीलीटर</option><option>बॉक्स</option><option>डिब्बा</option><option>बोरी</option><option>बैग</option><option>जोड़ी</option><option>दर्जन</option><option>मीटर</option><option>अन्य</option>
+   </select></div>
+   <div><label>रेट (₹)</label><input class="br-rate" type="number" min="0" step="any" placeholder="प्रति यूनिट"></div>
+   <div><label>कुल</label><input class="br-total" readonly value="₹0"></div>
+  </div>
+  <button type="button" class="danger" onclick="this.parentElement.remove();calculateEntry()">यह सामान हटाएँ</button>
+ `;
+ document.getElementById("entryRows").appendChild(wrap);
+
+ let name=wrap.querySelector(".br-name");
+ let rate=wrap.querySelector(".br-rate");
+ let unit=wrap.querySelector(".br-unit");
+
+ name.addEventListener("change",()=>{
+  let it=items.find(x=>x.name.toLowerCase()===name.value.trim().toLowerCase());
+  if(it){rate.value=it.sell;unit.value=it.unit;calculateEntry()}
+ });
+ wrap.querySelectorAll("input,select").forEach(x=>x.addEventListener("input",calculateEntry));
 }
 
-function saveEntry(){
-  const name=document.getElementById("customerName").value.trim();
-  const amount=Number(document.getElementById("amount").value);
-  const type=document.getElementById("entryType").value;
+function calculateEntry(){
+ let total=0;
+ document.querySelectorAll(".bill-row").forEach(r=>{
+  let q=Number(r.querySelector(".br-qty").value);
+  let rate=Number(r.querySelector(".br-rate").value);
+  let t=q>0&&rate>=0?q*rate:0;
+  total+=t;
+  r.querySelector(".br-total").value=money(t);
+ });
+ let paid=Number(document.getElementById("entryPaid").value)||0;
+ document.getElementById("entryTotal").textContent=money(total);
+ document.getElementById("entryDue").textContent=money(Math.max(0,total-paid));
+ return {total,paid};
+}
 
-  if(!name)return alert("ग्राहक का नाम लिखें।");
-  if(!Number.isFinite(amount)||amount<=0)return alert("सही रकम लिखें।");
+function saveBill(){
+ let customer=document.getElementById("customerName").value.trim();
+ if(!customer)return alert("ग्राहक का नाम लिखें।");
 
-  entries.push({
-    id:Date.now()+"_"+Math.random().toString(16).slice(2),
-    name,amount,type,date:new Date().toLocaleString("hi-IN")
-  });
+ let rows=[...document.querySelectorAll(".bill-row")];
+ let billItems=[];
 
-  if(!saveData()){
-    entries.pop();
-    return;
+ for(let r of rows){
+  let name=r.querySelector(".br-name").value.trim();
+  let qty=Number(r.querySelector(".br-qty").value);
+  let unit=r.querySelector(".br-unit").value;
+  let rate=Number(r.querySelector(".br-rate").value);
+  if(!name&&!qty&&!rate)continue;
+  if(!name||!Number.isFinite(qty)||qty<=0||!Number.isFinite(rate)||rate<0)
+   return alert("हर सामान का नाम, सही मात्रा और रेट भरें।");
+  billItems.push({name,qty,unit,rate,total:qty*rate});
+ }
+
+ if(!billItems.length)return alert("कम से कम एक सामान जोड़ें।");
+
+ let total=billItems.reduce((s,x)=>s+x.total,0);
+ let paid=Number(document.getElementById("entryPaid").value);
+ if(!Number.isFinite(paid)||paid<0)return alert("जमा रकम सही लिखें।");
+ if(paid>total)return alert("जमा रकम बिल के कुल से ज्यादा नहीं हो सकती।");
+
+ let due=Number((total-paid).toFixed(2));
+ let bill={
+  id:uid(),customer,items:billItems,
+  total:Number(total.toFixed(2)),
+  paid:Number(paid.toFixed(2)),
+  due,date:now()
+ };
+
+ let stockChanges=[];
+ for(let line of billItems){
+  let it=items.find(x=>x.name.toLowerCase()===line.name.toLowerCase()&&x.unit===line.unit);
+  if(it){
+   if(Number(it.qty)<line.qty)return alert(line.name+" का स्टॉक कम है। उपलब्ध: "+it.qty+" "+it.unit);
+   stockChanges.push({item:it,old:it.qty});
   }
+ }
 
-  document.getElementById("customerName").value="";
-  document.getElementById("amount").value="";
-  refreshAll();
-  alert("एंट्री सफलतापूर्वक सेव हो गई।");
+ stockChanges.forEach(x=>{
+  x.item.qty=Number(x.item.qty)-billItems
+   .filter(l=>l.name.toLowerCase()===x.item.name.toLowerCase()&&l.unit===x.item.unit)
+   .reduce((s,l)=>s+l.qty,0);
+ });
+
+ bills.push(bill);
+
+ if(due>0){
+  entries.push({id:uid(),name:customer,amount:due,type:"udhar",date:bill.date,billId:bill.id,source:"bill"});
+ }
+
+ billItems.forEach(line=>sales.push({
+  name:line.name,qty:line.qty,unit:line.unit,
+  rate:line.rate,total:line.total,date:bill.date,
+  billId:bill.id,customer
+ }));
+
+ if(!persistAll()){
+  bills.pop();
+  if(due>0)entries.pop();
+  sales=sales.filter(s=>s.billId!==bill.id);
+  stockChanges.forEach(x=>x.item.qty=x.old);
+  return;
+ }
+
+ document.getElementById("customerName").value="";
+ document.getElementById("entryPaid").value="0";
+ document.getElementById("entryRows").innerHTML="";
+ addEntryRow();
+ calculateEntry();
+ refreshAll();
+ renderStock();
+ alert("बिल सेव हो गया। कुल: "+money(total)+" | जमा: "+money(paid)+" | उधार: "+money(due));
 }
 
-function customerBox(name,balance){
-  const div=document.createElement("div");
-  div.className="item-row";
-  const status=balance>0?"उधार बाकी":balance<0?"एडवांस जमा":"हिसाब बराबर";
-  div.innerHTML="<b></b><br><span></span>";
-  div.querySelector("b").textContent=name;
-  div.querySelector("span").textContent=status+": "+money(Math.abs(balance));
-  const btn=document.createElement("button");
-  btn.textContent="हिस्ट्री देखें";
-  btn.onclick=()=>showCustomerHistory(name);
-  div.appendChild(btn);
-  return div;
+function savePayment(){
+ let name=document.getElementById("paymentName").value.trim();
+ let amount=Number(document.getElementById("paymentAmount").value);
+ if(!name)return alert("ग्राहक का नाम लिखें।");
+ if(!Number.isFinite(amount)||amount<=0)return alert("सही रकम लिखें।");
+
+ let old=entries.length;
+ entries.push({id:uid(),name,amount,type:"jama",date:now()});
+ if(!persistAll()){entries.splice(old,1);return}
+
+ document.getElementById("paymentName").value="";
+ document.getElementById("paymentAmount").value="";
+ refreshAll();
+ alert("जमा एंट्री सेव हो गई।");
 }
 
 function fillNames(id,names){
-  const el=document.getElementById(id);
-  el.innerHTML="";
-  if(!names.length){el.textContent="कोई ग्राहक नहीं";return;}
-  names.forEach(n=>{
-    const p=document.createElement("p");
-    p.textContent=n;
-    el.appendChild(p);
-  });
+ let el=document.getElementById(id);
+ el.innerHTML="";
+ if(!names.length){el.textContent="कोई ग्राहक नहीं";return}
+ names.forEach(n=>{
+  let p=document.createElement("p");
+  p.textContent=n;
+  el.appendChild(p);
+ });
 }
 
-function refreshAll(){
-  const balances=getBalances();
-  const names=Object.keys(balances);
-  const due=names.filter(n=>balances[n]>0);
-  const advance=names.filter(n=>balances[n]<0);
-  const clear=names.filter(n=>balances[n]===0);
-
-  document.getElementById("totalCustomers").textContent=names.length+" ग्राहक";
-  document.getElementById("dueCustomers").textContent=due.length+" ग्राहक";
-  document.getElementById("totalDue").textContent=money(due.reduce((s,n)=>s+balances[n],0));
-  document.getElementById("advanceCustomers").textContent=advance.length+" ग्राहक";
-  document.getElementById("totalAdvance").textContent=money(advance.reduce((s,n)=>s+Math.abs(balances[n]),0));
-  document.getElementById("clearCustomers").textContent=clear.length+" ग्राहक";
-
-  fillNames("allCustomerNames",names);
-  fillNames("dueNames",due);
-  fillNames("dueAmountNames",due.map(n=>n+" : "+money(balances[n])));
-  fillNames("advanceNames",advance);
-  fillNames("advanceAmountNames",advance.map(n=>n+" : "+money(Math.abs(balances[n]))));
-  fillNames("clearNames",clear);
-
-  renderCustomerPanel("duePanelList",due,balances);
-  renderCustomerPanel("advancePanelList",advance,balances);
-  renderCustomerPanel("clearPanelList",clear,balances);
-
-  renderHistory();
-  renderBackup();
+function customerBox(name,balance){
+ let d=document.createElement("div");
+ d.className="item-row";
+ let b=document.createElement("b");
+ b.textContent=name;
+ let p=document.createElement("p");
+ p.textContent=(balance>0?"उधार बाकी: ":balance<0?"एडवांस जमा: ":"हिसाब बराबर: ")+money(Math.abs(balance));
+ let btn=document.createElement("button");
+ btn.textContent="हिस्ट्री देखें";
+ btn.onclick=()=>showCustomerHistory(name);
+ d.append(b,p,btn);
+ return d;
 }
 
 function renderCustomerPanel(id,list,balances){
-  const el=document.getElementById(id);
-  el.innerHTML="";
-  if(!list.length){el.textContent="कोई ग्राहक नहीं";return;}
-  list.forEach(n=>el.appendChild(customerBox(n,balances[n])));
+ let el=document.getElementById(id);
+ el.innerHTML="";
+ if(!list.length){el.textContent="कोई ग्राहक नहीं";return}
+ list.forEach(n=>el.appendChild(customerBox(n,balances[n])));
+}
+
+function refreshAll(){
+ let b=getBalances(),names=Object.keys(b);
+ let due=names.filter(n=>b[n]>0);
+ let adv=names.filter(n=>b[n]<0);
+ let clear=names.filter(n=>b[n]===0);
+
+ document.getElementById("totalCustomers").textContent=names.length+" ग्राहक";
+ document.getElementById("dueCustomers").textContent=due.length+" ग्राहक";
+ document.getElementById("totalDue").textContent=money(due.reduce((s,n)=>s+b[n],0));
+ document.getElementById("advanceCustomers").textContent=adv.length+" ग्राहक";
+ document.getElementById("totalAdvance").textContent=money(adv.reduce((s,n)=>s+Math.abs(b[n]),0));
+ document.getElementById("clearCustomers").textContent=clear.length+" ग्राहक";
+
+ fillNames("allCustomerNames",names);
+ fillNames("dueNames",due);
+ fillNames("dueAmountNames",due.map(n=>n+" : "+money(b[n])));
+ fillNames("advanceNames",adv);
+ fillNames("advanceAmountNames",adv.map(n=>n+" : "+money(Math.abs(b[n]))));
+ fillNames("clearNames",clear);
+
+ renderCustomerPanel("duePanelList",due,b);
+ renderCustomerPanel("advancePanelList",adv,b);
+ renderCustomerPanel("clearPanelList",clear,b);
+ renderHistory();
+ renderBackup();
+ updateCustomerOptions();
+ renderItemReport();
 }
 
 function showCustomerHistory(name){
-  document.getElementById("historyPanel").classList.remove("hidden");
-  document.getElementById("historySearch").value=name;
-  renderHistory();
-  document.getElementById("historyPanel").scrollIntoView({behavior:"smooth"});
-}
-
-function archiveEntry(e,reason){
-  backups.push({
-    entry:e,
-    reason,
-    archivedAt:new Date().toLocaleString("hi-IN")
-  });
-}
-
-function deleteEntry(id){
-  if(!confirm("क्या यह एंट्री डिलीट करनी है?"))return;
-  const index=entries.findIndex(e=>e.id===id);
-  if(index<0)return;
-  const old=entries[index];
-  entries.splice(index,1);
-  archiveEntry(old,"एक एंट्री डिलीट की गई");
-  if(!saveData()){
-    entries.splice(index,0,old);
-    backups.pop();
-    return;
-  }
-  refreshAll();
+ document.getElementById("historyPanel").classList.remove("hidden");
+ document.getElementById("historySearch").value=name;
+ renderHistory();
+ document.getElementById("historyPanel").scrollIntoView({behavior:"smooth"});
 }
 
 function renderHistory(){
-  const el=document.getElementById("historyList");
-  if(!el)return;
-  el.innerHTML="";
-  const q=(document.getElementById("historySearch")?.value||"").trim().toLowerCase();
-  const list=entries.filter(e=>(e.name||"").toLowerCase().includes(q)).slice().reverse();
+ let el=document.getElementById("historyList");
+ if(!el)return;
+ el.innerHTML="";
+ let q=(document.getElementById("historySearch")?.value||"").trim().toLowerCase();
 
-  if(!list.length){el.textContent="कोई हिस्ट्री नहीं मिली।";return;}
+ let ledger=entries.filter(e=>(e.name||"").toLowerCase().includes(q))
+  .map(e=>({date:e.date||"",name:e.name,entry:e}));
+ let billRecords=bills.filter(b=>(b.customer||"").toLowerCase().includes(q))
+  .map(b=>({date:b.date||"",name:b.customer,bill:b}));
 
-  list.forEach(e=>{
-    const div=document.createElement("div");
-    div.className="item-row";
-    const title=document.createElement("b");
-    title.textContent=e.name;
-    const detail=document.createElement("p");
-    detail.textContent=(e.type==="udhar"?"उधार लिया: ":"जमा किया: ")+money(e.amount)+" | "+(e.date||"");
-    const del=document.createElement("button");
-    del.className="danger";
-    del.textContent="यह एंट्री डिलीट करें";
-    del.onclick=()=>deleteEntry(e.id);
-    div.append(title,detail,del);
-    el.appendChild(div);
-  });
+ let all=[...ledger,...billRecords].sort((a,b)=>String(b.date).localeCompare(String(a.date),"hi"));
+
+ if(!all.length){el.textContent="कोई हिस्ट्री नहीं मिली।";return}
+
+ all.forEach(x=>{
+  let d=document.createElement("div");
+  d.className="item-row";
+
+  if(x.bill){
+   let b=x.bill;
+   let title=document.createElement("b");
+   title.textContent="🧾 बिल | "+b.customer+" | "+money(b.total);
+
+   let p=document.createElement("p");
+   p.textContent=(b.items||[]).map(i=>
+    i.name+" — "+i.qty+" "+i.unit+" × "+money(i.rate)+" = "+money(i.total)
+   ).join(" ; ");
+
+   let p2=document.createElement("p");
+   p2.textContent="बिल कुल: "+money(b.total)+" | नकद जमा: "+money(b.paid)+" | इस बिल का उधार: "+money(b.due)+" | "+b.date;
+   d.append(title,p,p2);
+  }else{
+   let e=x.entry;
+   let title=document.createElement("b");
+   title.textContent=e.name;
+   let p=document.createElement("p");
+   p.textContent=(e.type==="udhar"?"उधार लिया: ":"जमा किया: ")+money(e.amount)+" | "+(e.date||"");
+   d.append(title,p);
+  }
+  el.appendChild(d);
+ });
 }
 
 function deleteAllHistory(){
-  if(!entries.length)return alert("हिस्ट्री खाली है।");
-  if(!confirm("क्या पूरी हिस्ट्री डिलीट करनी है? सभी एंट्री का बैकअप सुरक्षित किया जाएगा?"))return;
-  if(!confirm("दोबारा पुष्टि करें: क्या सभी ग्राहकों की हिस्ट्री डिलीट करनी है?"))return;
+ if(!entries.length&&!bills.length)return alert("हिस्ट्री खाली है।");
+ if(!confirm("सभी ग्राहक एंट्री और बिल हिस्ट्री हटेगी। पहले बैकअप डाउनलोड करें। आगे बढ़ें?"))return;
+ if(!confirm("आखिरी पुष्टि: सभी ग्राहक रिकॉर्ड हटाने हैं?"))return;
 
-  const oldEntries=[...entries];
-  const oldBackups=[...backups];
-
-  entries.forEach(e=>archiveEntry(e,"पूरी हिस्ट्री डिलीट की गई"));
-  entries=[];
-
-  if(!saveData()){
-    entries=oldEntries;
-    backups=oldBackups;
-    return;
-  }
-  refreshAll();
-  alert("पूरी हिस्ट्री डिलीट हुई। बैकअप सुरक्षित है।");
+ let oldE=entries,oldB=bills,oldBack=backups;
+ entries.forEach(e=>backups.push({entry:e,reason:"पूरी हिस्ट्री हटाई गई",archivedAt:now()}));
+ bills=[];
+ entries=[];
+ if(!persistAll()){
+  entries=oldE;bills=oldB;backups=oldBack;return;
+ }
+ refreshAll();
+ alert("ग्राहक हिस्ट्री हट गई।");
 }
 
 function downloadBackup(){
-  const data={
-    entries,backups,
-    createdAt:new Date().toISOString()
-  };
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download="gaon-dukaan-backup.json";
-  a.click();
-  URL.revokeObjectURL(url);
+ let data={version:2,entries,backups,items,purchases,sales,bills,createdAt:new Date().toISOString()};
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement("a");
+ a.href=url;a.download="gaon-dukaan-sathi-full-backup.json";a.click();
+ URL.revokeObjectURL(url);
 }
 
 function restoreBackup(){
-  const file=document.getElementById("backupFile").files[0];
-  if(!file)return alert("पहले बैकअप फाइल चुनें।");
-  if(!confirm("रिकवरी करने से वर्तमान ग्राहक हिस्ट्री बदल जाएगी। पहले वर्तमान बैकअप डाउनलोड कर लें। आगे बढ़ें?"))return;
+ let file=document.getElementById("backupFile").files[0];
+ if(!file)return alert("पहले बैकअप फाइल चुनें।");
+ if(!confirm("रिकवरी से वर्तमान डेटा बदल जाएगा। पहले मौजूदा डेटा का बैकअप डाउनलोड करें।"))return;
 
-  const reader=new FileReader();
-  reader.onload=()=>{
-    try{
-      const data=JSON.parse(reader.result);
-      if(!data||!Array.isArray(data.entries))throw new Error();
-      const oldEntries=entries;
-      const oldBackups=backups;
-      entries=data.entries;
-      backups=Array.isArray(data.backups)?data.backups:[];
-      if(!saveData()){
-        entries=oldEntries;
-        backups=oldBackups;
-        return;
-      }
-      refreshAll();
-      alert("बैकअप सफलतापूर्वक रिकवर हो गया।");
-    }catch(e){
-      alert("यह सही बैकअप फाइल नहीं है।");
-    }
-  };
-  reader.readAsText(file);
+ let r=new FileReader();
+ r.onload=()=>{
+  try{
+   let d=JSON.parse(r.result);
+   if(!d||!Array.isArray(d.entries))throw Error();
+   let old={entries,backups,items,purchases,sales,bills};
+   entries=d.entries;
+   backups=Array.isArray(d.backups)?d.backups:[];
+   items=Array.isArray(d.items)?d.items:items;
+   purchases=Array.isArray(d.purchases)?d.purchases:[];
+   sales=Array.isArray(d.sales)?d.sales:[];
+   bills=Array.isArray(d.bills)?d.bills:[];
+   if(!persistAll()){
+    entries=old.entries;backups=old.backups;items=old.items;
+    purchases=old.purchases;sales=old.sales;bills=old.bills;
+    return;
+   }
+   refreshAll();renderStock();
+   alert("बैकअप रिकवर हो गया।");
+  }catch(e){alert("यह सही बैकअप फाइल नहीं है।")}
+ };
+ r.readAsText(file);
 }
 
 function renderBackup(){
-  const el=document.getElementById("backupList");
-  if(!el)return;
-  el.innerHTML="";
-  if(!backups.length){el.textContent="अभी कोई पुराना बैकअप नहीं है।";return;}
-  backups.slice().reverse().forEach((b,i)=>{
-    const div=document.createElement("div");
-    div.className="item-row";
-    const e=b.entry||{};
-    const p=document.createElement("p");
-    p.textContent=(e.name||"ग्राहक")+" | "+money(e.amount)+" | "+(b.reason||"बैकअप");
-    const btn=document.createElement("button");
-    btn.textContent="इस एंट्री को वापस जोड़ें";
-    btn.onclick=()=>{
-      if(!e.name||!e.amount)return alert("यह बैकअप एंट्री अधूरी है।");
-      if(!confirm("इस एंट्री को हिस्ट्री में वापस जोड़ें?"))return;
-      entries.push({...e,id:Date.now()+"_restore"});
-      if(!saveData()){entries.pop();return;}
-      refreshAll();
-      alert("एंट्री वापस जुड़ गई।");
-    };
-    div.append(p,btn);
-    el.appendChild(div);
-  });
+ let el=document.getElementById("backupList");
+ if(!el)return;
+ el.innerHTML="";
+ if(!backups.length){el.textContent="अभी कोई पुराना बैकअप नहीं है।";return}
+ backups.slice().reverse().forEach(b=>{
+  let e=b.entry||{},d=document.createElement("div");
+  d.className="item-row";
+  let p=document.createElement("p");
+  p.textContent=(e.name||"ग्राहक")+" | "+money(e.amount)+" | "+(b.reason||"बैकअप");
+  d.append(p);el.appendChild(d);
+ });
 }
 
-/* आइटम और स्टॉक */
+function updateCustomerOptions(){
+ let dl=document.getElementById("customerOptions");
+ if(!dl)return;
+ dl.innerHTML="";
+ Object.keys(getBalances()).forEach(n=>{
+  let o=document.createElement("option");o.value=n;dl.appendChild(o);
+ });
+}
 
+function renderItemReport(){
+ let el=document.getElementById("itemReport");
+ if(!el)return;
+ let map={};
+ bills.forEach(b=>(b.items||[]).forEach(i=>{
+  let k=i.name+" ("+i.unit+")";
+  if(!map[k])map[k]={qty:0,sales:0};
+  map[k].qty+=Number(i.qty);
+  map[k].sales+=Number(i.total);
+ }));
+ el.innerHTML="";
+ let keys=Object.keys(map);
+ if(!keys.length){el.textContent="अभी कोई बिल उपलब्ध नहीं है।";return}
+ let table=document.createElement("div");
+ table.className="table-wrap";
+ let html="<table><tr><th>आइटम</th><th>कुल मात्रा</th><th>कुल बिक्री</th></tr>";
+ keys.forEach(k=>{
+  html+="<tr><td>"+escapeAttr(k)+"</td><td>"+map[k].qty+"</td><td>"+money(map[k].sales)+"</td></tr>";
+ });
+ html+="</table>";
+ table.innerHTML=html;el.appendChild(table);
+}
+
+function escapeAttr(s){
+ return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+/* स्टॉक सिस्टम */
 function addItem(){
-  const name=document.getElementById("itemName").value.trim();
-  const brand=document.getElementById("itemBrand").value.trim();
-  const buy=Number(document.getElementById("buyRate").value);
-  const sell=Number(document.getElementById("sellRate").value);
-  const qty=Number(document.getElementById("itemQty").value);
-  const unit=document.getElementById("itemUnit").value;
+ let name=document.getElementById("itemName").value.trim();
+ let brand=document.getElementById("itemBrand").value.trim();
+ let buy=Number(document.getElementById("buyRate").value);
+ let sell=Number(document.getElementById("sellRate").value);
+ let qty=Number(document.getElementById("itemQty").value);
+ let unit=document.getElementById("itemUnit").value;
 
-  if(!name)return alert("आइटम का नाम लिखें।");
-  if(!Number.isFinite(buy)||buy<0||!Number.isFinite(sell)||sell<0)return alert("रेट सही लिखें।");
-  if(!Number.isFinite(qty)||qty<0)return alert("मात्रा सही लिखें।");
+ if(!name)return alert("आइटम का नाम लिखें।");
+ if(!Number.isFinite(buy)||buy<0||!Number.isFinite(sell)||sell<0)return alert("रेट सही लिखें।");
+ if(!Number.isFinite(qty)||qty<0)return alert("मात्रा सही लिखें।");
 
-  items.push({
-    id:Date.now()+"_"+Math.random().toString(16).slice(2),
-    name,brand,buy,sell,qty,unit
-  });
+ items.push({id:uid(),name,brand,buy,sell,qty,unit});
+ if(!persistAll()){items.pop();return}
 
-  if(!saveStock()){items.pop();return;}
-  ["itemName","itemBrand","buyRate","sellRate","itemQty"].forEach(id=>document.getElementById(id).value="");
-  renderStock();
-  alert("आइटम सेव हो गया।");
+ ["itemName","itemBrand","buyRate","sellRate","itemQty"].forEach(id=>document.getElementById(id).value="");
+ renderStock();alert("आइटम सेव हो गया।");
 }
 
 function updateItemSelects(){
-  ["purchaseItem","saleItem"].forEach(id=>{
-    const select=document.getElementById(id);
-    const previous=select.value;
-    select.innerHTML="";
-    items.forEach(item=>{
-      const opt=document.createElement("option");
-      opt.value=item.id;
-      opt.textContent=item.name+" ("+item.qty+" "+item.unit+")";
-      select.appendChild(opt);
-    });
-    if(items.some(i=>i.id===previous))select.value=previous;
+ ["purchaseItem","saleItem"].forEach(id=>{
+  let s=document.getElementById(id),prev=s.value;
+  s.innerHTML="";
+  items.forEach(i=>{
+   let o=document.createElement("option");
+   o.value=i.id;o.textContent=i.name+" ("+i.qty+" "+i.unit+")";
+   s.appendChild(o);
   });
+  if(items.some(i=>i.id===prev))s.value=prev;
+ });
 }
 
 function addPurchase(){
-  const id=document.getElementById("purchaseItem").value;
-  const item=items.find(i=>i.id===id);
-  const qty=Number(document.getElementById("purchaseQty").value);
-  const rate=Number(document.getElementById("purchaseRate").value);
+ let id=document.getElementById("purchaseItem").value;
+ let it=items.find(i=>i.id===id);
+ let qty=Number(document.getElementById("purchaseQty").value);
+ let rate=Number(document.getElementById("purchaseRate").value);
+ if(!it)return alert("पहले आइटम जोड़ें।");
+ if(!Number.isFinite(qty)||qty<=0)return alert("खरीद मात्रा सही लिखें।");
+ if(!Number.isFinite(rate)||rate<0)return alert("खरीद रेट सही लिखें।");
 
-  if(!item)return alert("पहले कोई आइटम जोड़ें।");
-  if(!Number.isFinite(qty)||qty<=0)return alert("खरीद मात्रा सही लिखें।");
-  if(!Number.isFinite(rate)||rate<0)return alert("खरीद रेट सही लिखें।");
+ let old=it.qty,oldBuy=it.buy;
+ it.qty=Number(it.qty)+qty;it.buy=rate;
+ purchases.push({name:it.name,qty,unit:it.unit,rate,total:qty*rate,date:now()});
+ if(!persistAll()){it.qty=old;it.buy=oldBuy;purchases.pop();return}
 
-  const oldQty=item.qty,oldBuy=item.buy;
-  item.qty=Number(item.qty)+qty;
-  item.buy=rate;
-  const record={name:item.name,qty,rate,total:qty*rate,date:new Date().toLocaleString("hi-IN")};
-  purchases.push(record);
-
-  if(!saveStock()){
-    item.qty=oldQty;item.buy=oldBuy;purchases.pop();return;
-  }
-  document.getElementById("purchaseQty").value="";
-  document.getElementById("purchaseRate").value="";
-  renderStock();
-  alert("खरीद सेव हो गई और स्टॉक बढ़ गया।");
+ document.getElementById("purchaseQty").value="";
+ document.getElementById("purchaseRate").value="";
+ renderStock();alert("खरीद सेव हो गई और स्टॉक बढ़ गया।");
 }
 
 function sellItem(){
-  const id=document.getElementById("saleItem").value;
-  const item=items.find(i=>i.id===id);
-  const qty=Number(document.getElementById("saleQty").value);
-  const rate=Number(document.getElementById("saleRate").value);
+ let id=document.getElementById("saleItem").value;
+ let it=items.find(i=>i.id===id);
+ let qty=Number(document.getElementById("saleQty").value);
+ let rate=Number(document.getElementById("saleRate").value);
+ if(!it)return alert("पहले आइटम जोड़ें।");
+ if(!Number.isFinite(qty)||qty<=0)return alert("बिक्री मात्रा सही लिखें।");
+ if(!Number.isFinite(rate)||rate<0)return alert("बिक्री रेट सही लिखें।");
+ if(qty>it.qty)return alert("इतना स्टॉक उपलब्ध नहीं है। उपलब्ध: "+it.qty+" "+it.unit);
 
-  if(!item)return alert("पहले कोई आइटम जोड़ें।");
-  if(!Number.isFinite(qty)||qty<=0)return alert("बिक्री मात्रा सही लिखें।");
-  if(!Number.isFinite(rate)||rate<0)return alert("बिक्री रेट सही लिखें।");
-  if(qty>item.qty)return alert("इतना स्टॉक उपलब्ध नहीं है। उपलब्ध स्टॉक: "+item.qty+" "+item.unit);
+ let old=it.qty;
+ it.qty-=qty;
+ sales.push({name:it.name,qty,unit:it.unit,rate,total:qty*rate,date:now()});
+ if(!persistAll()){it.qty=old;sales.pop();return}
 
-  const oldQty=item.qty;
-  item.qty=Number(item.qty)-qty;
-  const record={name:item.name,qty,rate,total:qty*rate,date:new Date().toLocaleString("hi-IN")};
-  sales.push(record);
-
-  if(!saveStock()){
-    item.qty=oldQty;sales.pop();return;
-  }
-  document.getElementById("saleQty").value="";
-  document.getElementById("saleRate").value="";
-  renderStock();
-  alert("बिक्री सेव हो गई और स्टॉक घट गया।");
+ document.getElementById("saleQty").value="";
+ document.getElementById("saleRate").value="";
+ renderStock();alert("बिक्री सेव हो गई और स्टॉक घट गया।");
 }
 
 function renderStock(){
-  updateItemSelects();
-  const el=document.getElementById("stockList");
-  const q=(document.getElementById("stockSearch")?.value||"").toLowerCase();
-  el.innerHTML="";
+ updateItemSelects();
+ let el=document.getElementById("stockList");
+ if(!el)return;
+ let q=(document.getElementById("stockSearch")?.value||"").toLowerCase();
+ el.innerHTML="";
+ let list=items.filter(i=>(i.name+" "+i.brand).toLowerCase().includes(q));
+ if(!list.length)el.textContent="कोई आइटम नहीं मिला।";
 
-  const list=items.filter(i=>(i.name+" "+i.brand).toLowerCase().includes(q));
-  if(!list.length){el.textContent="कोई आइटम नहीं मिला।";}
+ list.forEach(it=>{
+  let d=document.createElement("div");d.className="item-row";
+  let t=document.createElement("b");
+  t.textContent=it.name+(it.brand?" ("+it.brand+")":"");
+  let p=document.createElement("p");
+  p.textContent="स्टॉक: "+it.qty+" "+it.unit+" | खरीद: "+money(it.buy)+" | बिक्री: "+money(it.sell);
 
-  list.forEach(item=>{
-    const div=document.createElement("div");
-    div.className="item-row";
-    const title=document.createElement("b");
-    title.textContent=item.name+" "+(item.brand?"("+item.brand+")":"");
-    const info=document.createElement("p");
-    info.textContent="स्टॉक: "+item.qty+" "+item.unit+" | खरीद: "+money(item.buy)+" | बिक्री: "+money(item.sell);
-    const edit=document.createElement("button");
-    edit.textContent="रेट बदलें";
-    edit.onclick=()=>{
-      const newBuy=prompt("नया खरीद रेट लिखें",item.buy);
-      if(newBuy===null)return;
-      const newSell=prompt("नया बिक्री रेट लिखें",item.sell);
-      if(newSell===null)return;
-      const b=Number(newBuy),s=Number(newSell);
-      if(!Number.isFinite(b)||b<0||!Number.isFinite(s)||s<0)return alert("रेट सही नहीं है।");
-      const oldBuy=item.buy,oldSell=item.sell;
-      item.buy=b;item.sell=s;
-      if(!saveStock()){item.buy=oldBuy;item.sell=oldSell;return;}
-      renderStock();
-    };
-    const del=document.createElement("button");
-    del.className="danger";
-    del.textContent="आइटम हटाएँ";
-    del.onclick=()=>{
-      if(!confirm("क्या यह आइटम हटाना है?"))return;
-      const index=items.findIndex(i=>i.id===item.id);
-      const old=items.splice(index,1)[0];
-      if(!saveStock()){items.splice(index,0,old);return;}
-      renderStock();
-    };
-    div.append(title,info,edit,del);
-    el.appendChild(div);
-  });
+  let edit=document.createElement("button");
+  edit.textContent="रेट बदलें";
+  edit.onclick=()=>{
+   let nb=prompt("नया खरीद रेट",it.buy);if(nb===null)return;
+   let ns=prompt("नया बिक्री रेट",it.sell);if(ns===null)return;
+   let b=Number(nb),s=Number(ns);
+   if(!Number.isFinite(b)||b<0||!Number.isFinite(s)||s<0)return alert("रेट सही नहीं है।");
+   let ob=it.buy,os=it.sell;it.buy=b;it.sell=s;
+   if(!persistAll()){it.buy=ob;it.sell=os;return}
+   renderStock();
+  };
 
-  renderStockHistory();
+  let del=document.createElement("button");
+  del.className="danger";del.textContent="आइटम हटाएँ";
+  del.onclick=()=>{
+   if(!confirm("क्या यह आइटम हटाना है?"))return;
+   let ix=items.findIndex(x=>x.id===it.id),old=items.splice(ix,1)[0];
+   if(!persistAll()){items.splice(ix,0,old);return}
+   renderStock();
+  };
+
+  d.append(t,p,edit,del);el.appendChild(d);
+ });
+ renderStockHistory();
 }
 
 function renderStockHistory(){
-  const el=document.getElementById("stockHistory");
-  el.innerHTML="";
-  const all=[
-    ...purchases.map(x=>({...x,kind:"खरीद"})),
-    ...sales.map(x=>({...x,kind:"बिक्री"}))
-  ].reverse();
+ let el=document.getElementById("stockHistory");
+ if(!el)return;
+ el.innerHTML="";
+ let all=[
+  ...purchases.map(x=>({...x,kind:"खरीद"})),
+  ...sales.map(x=>({...x,kind:"बिक्री"}))
+ ].reverse();
 
-  if(!all.length){el.textContent="अभी कोई खरीद या बिक्री नहीं हुई।";return;}
-
-  all.forEach(x=>{
-    const div=document.createElement("div");
-    div.className="item-row";
-    div.textContent=x.kind+" | "+x.name+" | मात्रा: "+x.qty+" | रेट: "+money(x.rate)+" | कुल: "+money(x.total)+" | "+x.date;
-    el.appendChild(div);
-  });
+ if(!all.length){el.textContent="अभी कोई खरीद या बिक्री नहीं हुई।";return}
+ all.forEach(x=>{
+  let d=document.createElement("div");d.className="item-row";
+  d.textContent=x.kind+" | "+x.name+" | मात्रा: "+x.qty+" "+(x.unit||"")+" | रेट: "+money(x.rate)+" | कुल: "+money(x.total)+" | "+x.date;
+  el.appendChild(d);
+ });
 }
 
+addEntryRow();
 refreshAll();
 renderStock();
+calculateEntry();
 </script>
-
 </body>
 </html>
